@@ -1,0 +1,21 @@
+{
+  "name": "molt-the-living-paper",
+  "version": "1.0.0",
+  "description": "MOLT — The Living Paper: A handcrafted origami 2D adventure puzzle platformer for CrazyGames.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "howler": "^2.2.4",
+    "phaser": "^3.87.0"
+  },
+  "devDependencies": {
+    "@rollup/wasm-node": "^4.70.1",
+    "rollup": "npm:@rollup/wasm-node@^4.70.1",
+    "vite": "^6.0.11"
+  }
+}
