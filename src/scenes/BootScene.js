@@ -7,11 +7,11 @@ export class BootScene extends Phaser.Scene {
     super('BootScene');
   }
 
-  async create() {
+  create() {
     crazyGamesManager.onAudioMuteChanged = () => {
       audioManager.applySettings();
     };
-    await crazyGamesManager.init();
+    crazyGamesManager.init();
     this.scene.start('PreloadScene');
   }
 }

@@ -10,6 +10,7 @@ export class PreloadScene extends Phaser.Scene {
   }
 
   create() {
+    this._startedMenu = false;
     crazyGamesManager.loadingStart();
 
     const bg = this.add.graphics();
@@ -38,27 +39,36 @@ export class PreloadScene extends Phaser.Scene {
     barBg.fillRoundedRect(GAME_WIDTH / 2 - 200, GAME_HEIGHT / 2 + 28, 400, 18, 9);
 
     const barFill = this.add.graphics();
-    const progress = { v: 0 };
+    const goToMenu = () => {
+      if (this._startedMenu) return;
+      this._startedMenu = true;
+      crazyGamesManager.loadingStop();
+      this.scene.start('MenuScene');
+    };
 
     this.time.delayedCall(60, () => {
-      ArtGenerator.generateAll(this);
-      progress.v = 0.55;
+      try {
+        ArtGenerator.generateAll(this);
+      } catch (err) {
+        console.error('ArtGenerator failed:', err);
+      }
       barFill.clear();
       barFill.fillStyle(0xf2b84b, 1);
-      barFill.fillRoundedRect(GAME_WIDTH / 2 - 196, GAME_HEIGHT / 2 + 32, 392 * progress.v, 10, 5);
+      barFill.fillRoundedRect(GAME_WIDTH / 2 - 196, GAME_HEIGHT / 2 + 32, 392 * 0.55, 10, 5);
     });
 
     this.time.delayedCall(150, () => {
-      audioManager.init();
-      progress.v = 1;
+      try {
+        audioManager.init();
+      } catch (err) {
+        console.warn('Audio init deferred:', err);
+      }
       barFill.clear();
       barFill.fillStyle(0xf2b84b, 1);
       barFill.fillRoundedRect(GAME_WIDTH / 2 - 196, GAME_HEIGHT / 2 + 32, 392, 10, 5);
     });
 
-    this.time.delayedCall(260, () => {
-      crazyGamesManager.loadingStop();
-      this.scene.start('MenuScene');
-    });
+    this.time.delayedCall(260, goToMenu);
+    setTimeout(goToMenu, 2500);
   }
 }
